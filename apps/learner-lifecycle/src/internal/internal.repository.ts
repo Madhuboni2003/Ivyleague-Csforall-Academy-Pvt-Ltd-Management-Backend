@@ -6,10 +6,10 @@ import { ModelService } from '@app/model';
 export class InternalRepository {
     constructor(private readonly prisma: ModelService) {}
 
-    findByUserId(userId: number): Promise<{ id: number } | null> {
+    findByUserId(userId: number): Promise<{ id: number; brandId: number } | null> {
         return this.prisma.learnerLifecycle.findUnique({
             where: { userId },
-            select: { id: true },
+            select: { id: true, brandId: true },
         });
     }
 }

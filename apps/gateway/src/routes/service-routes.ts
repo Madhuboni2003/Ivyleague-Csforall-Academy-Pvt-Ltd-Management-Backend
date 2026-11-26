@@ -28,4 +28,5 @@ export const serviceRoutes: ServiceRoute[] = [
     { prefix: '/api/v1/brands', upstream: identityAccess },
     { prefix: '/api/v1/tc-versions', upstream: identityAccess },
     { prefix: '/api/v1/tickets', upstream: supportCases },
-];
+    { prefix: '/api/v1/cases', upstream: supportCases },
+];  

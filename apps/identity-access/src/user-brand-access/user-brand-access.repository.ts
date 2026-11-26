@@ -30,4 +30,14 @@ export class UserBrandAccessRepository {
 
         return rows.map((row) => row.brand.code);
     }
+
+    async findBrandIdsByUserId(userId: number): Promise<number[]> {
+        const rows = await this.prisma.userBrandAccess.findMany({
+            where: { userId },
+            select: { brandId: true },
+            orderBy: { brandId: 'asc' },
+        });
+
+        return rows.map((row) => row.brandId);
+    }
 }

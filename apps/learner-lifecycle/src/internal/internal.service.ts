@@ -10,4 +10,10 @@ export class InternalService {
         if (!learner) throw new NotFoundException('Learner not found');
         return { learnerId: learner.id };
     }
+
+    async getLearnerBrandByUserId(userId: number): Promise<{ brandId: number }> {
+        const learner = await this.repository.findByUserId(userId);
+        if (!learner) throw new NotFoundException('Learner not found');
+        return { brandId: learner.brandId };
+    }
 }

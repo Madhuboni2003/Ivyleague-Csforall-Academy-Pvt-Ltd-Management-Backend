@@ -13,6 +13,7 @@ import { HashModule } from './hash/hash.module.js';
 import { TcVersionModule } from './tc-version/tc-version.module.js';
 import { BrandModule } from './brand/brand.module.js';
 import { UserStaffModule } from './user-staff/user-staff.module.js';
+import { InternalModule } from './internal/internal.module.js';
 
 @Module({
     imports: [
@@ -26,6 +27,7 @@ import { UserStaffModule } from './user-staff/user-staff.module.js';
         BrandModule,
         TcVersionModule,
         UserStaffModule,
+        InternalModule,
     ],
     controllers: [AppController],
     providers: [

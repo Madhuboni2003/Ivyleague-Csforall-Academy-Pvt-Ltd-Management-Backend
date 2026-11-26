@@ -7,6 +7,19 @@ enum TicketStatus {
     CLOSED
 }
 
+enum EscalationCaseType {
+    ACADEMIC
+    CONDUCT
+    FINANCE
+    REFUND
+}
+
+enum EscalationCaseStatus {
+    PENDING_PSA_REVIEW
+    PENDING_AH_REVIEW
+    DECIDED
+}
+
 model Ticket {
     id              Int       @id @default(autoincrement())
     learnerId       Int       @map("learner_id")
@@ -25,8 +38,8 @@ model Ticket {
 model EscalationCase {
     id              Int       @id @default(autoincrement())
     learnerId       Int       @map("learner_id")
-    caseType        String    @map("case_type") @db.VarChar(50)
-    status          String    @db.VarChar(50)
+    caseType        EscalationCaseType  @map("case_type")
+    status          EscalationCaseStatus
     decision        String?   @db.Text
     decidedByUserId Int?      @map("decided_by_user_id")
     decidedAt       DateTime? @map("decided_at")

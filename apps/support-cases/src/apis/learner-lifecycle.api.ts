@@ -26,3 +26,26 @@ export async function getLearnerIdByUserId(
 
     return { learnerId };
 }
+
+export async function getLearnerDetailsByUserId(
+    userId: number,
+): Promise<{ learnerId: number; brandId: number }> {
+    const [learnerResponse, brandResponse] = await Promise.all([
+        learnerLifecycleApi.get<{ data: { learnerId: number } }>(
+            `/internal/learners/by-user/${userId}`,
+        ),
+        learnerLifecycleApi.get<{ data: { brandId: number } }>(
+            `/internal/learners/by-user/${userId}/brand`,
+        ),
+    ]);
+
+    const learnerId = learnerResponse.data?.data?.learnerId;
+    const brandId = brandResponse.data?.data?.brandId;
+
+    if (!Number.isInteger(learnerId) || learnerId <= 0 ||
+        !Number.isInteger(brandId) || brandId <= 0) {
+        throw new Error('Learner Lifecycle lookup returned an unexpected response');
+    }
+
+    return { learnerId, brandId };
+}

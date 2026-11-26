@@ -6,6 +6,7 @@ import { CommonModule } from '@app/common';
 import { ModelModule } from '@app/model';
 import { RbacModule, RolesGuard } from '@app/rbac';
 import { TicketModule } from './ticket/ticket.module.js';
+import { CasesModule } from './cases/cases.module.js';
 
 @Module({
     imports: [
@@ -13,6 +14,7 @@ import { TicketModule } from './ticket/ticket.module.js';
         CommonModule,
         ModelModule,
         TicketModule,
+        CasesModule,
     ],
     providers: [
         {

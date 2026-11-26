@@ -11,4 +11,9 @@ export class InternalController {
     getLearnerId(@Param('userId', ParseIntPipe) userId: number) {
         return this.internalService.getLearnerIdByUserId(userId);
     }
+
+    @Get('by-user/:userId/brand')
+    getLearnerBrand(@Param('userId', ParseIntPipe) userId: number) {
+        return this.internalService.getLearnerBrandByUserId(userId);
+    }
 }
