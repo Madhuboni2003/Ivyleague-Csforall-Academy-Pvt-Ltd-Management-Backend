@@ -49,3 +49,13 @@ export async function getLearnerDetailsByUserId(
 
     return { learnerId, brandId };
 }
+
+// Gets the learner's brand ID using the learner ID.
+export async function getLearnerBrandByLearnerId(learnerId: number): Promise<{ brandId: number }> {
+    const response = await learnerLifecycleApi.get<{ data: { brandId: number } }>(
+        `/internal/learners/${learnerId}/brand`,
+    );
+    const brandId = response.data?.data?.brandId;
+    if (!Number.isInteger(brandId) || brandId <= 0) throw new Error('Invalid learner brand ID');
+    return { brandId };
+}

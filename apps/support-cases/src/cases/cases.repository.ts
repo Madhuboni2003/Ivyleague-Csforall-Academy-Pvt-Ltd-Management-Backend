@@ -10,6 +10,12 @@ import { EscalationCaseStatus } from '@app/model/generated/prisma/enums.js';
 export class CasesRepository {
     constructor(private readonly prisma: ModelService) {}
 
+    findById(id: number): Promise<EscalationCase | null> {
+        return this.prisma.escalationCase.findUnique({
+            where: { id },
+        });
+    }
+
     findPending(
         learnerId: number,
         caseType: EscalationCase['caseType'],
@@ -34,5 +40,27 @@ export class CasesRepository {
         tx?: Prisma.TransactionClient,
     ): Promise<EscalationCase> {
         return (tx ?? this.prisma).escalationCase.create({ data });
+    }
+
+    recordDecision(
+        id: number,
+        currentStatus: EscalationCaseStatus,
+        decision: string,
+        decidedByUserId: number,
+    ): Promise<number> {
+        return this.prisma.escalationCase.updateMany({
+            where: {
+                id,
+                status: currentStatus,
+                decision: null,
+                decidedAt: null,
+            },
+            data: {
+                status: EscalationCaseStatus.DECIDED,
+                decision,
+                decidedByUserId,
+                decidedAt: new Date(),
+            },
+        }).then(({ count }) => count);
     }
 }

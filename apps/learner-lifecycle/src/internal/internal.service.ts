@@ -16,4 +16,11 @@ export class InternalService {
         if (!learner) throw new NotFoundException('Learner not found');
         return { brandId: learner.brandId };
     }
+
+    // Gets the learner's brand ID for access validation.
+    async getLearnerBrandByLearnerId(learnerId: number): Promise<{ brandId: number }> {
+        const learner = await this.repository.findByLearnerId(learnerId);
+        if (!learner) throw new NotFoundException('Learner not found');
+        return { brandId: learner.brandId };
+    }
 }

@@ -12,4 +12,11 @@ export class InternalRepository {
             select: { id: true, brandId: true },
         });
     }
+
+    findByLearnerId(learnerId: number): Promise<{ brandId: number } | null> {
+        return this.prisma.learnerLifecycle.findUnique({
+            where: { id: learnerId },
+            select: { brandId: true },
+        });
+    }
 }
